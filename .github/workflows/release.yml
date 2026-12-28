@@ -28,8 +28,9 @@ jobs:
 
           mkdir -p /tmp/pkg_root/packages
 
-          cp pkg_ajgithubrelease.xml /tmp/pkg_root/
+                    cp pkg_ajgithubrelease.xml /tmp/pkg_root/
           [ -f LICENSE.txt ] && cp LICENSE.txt /tmp/pkg_root/
+          [ -d language ] && cp -r language /tmp/pkg_root/
 
           for SUB in plg_content_ajgithubrelease plg_editors-xtd_ajgithubrelease; do
             (
