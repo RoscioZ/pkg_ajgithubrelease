@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ -f "phpstan.neon" ] && [ -d "packages/plg_content_ajgithubrelease/src" ]; then
+          if [ -f "phpstan.neon" ] && [ -d "packages/plg_content_ajgithubrelease/src" ] && [ -d "packages/plg_editors-xtd_ajgithubrelease/src" ]; then
             LATEST_J6=$(gh api repos/joomla/joomla-cms/releases/latest --jq '.tag_name')
             mkdir -p /tmp/joomla-cms
             gh release download "$LATEST_J6" --repo joomla/joomla-cms --pattern "*Full_Package.zip" --dir /tmp
