@@ -16,11 +16,15 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\CallbackController;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
+use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Http\Http;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\CMS\Session\Session;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Registry\Registry;
 use Throwable;
 
 final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
@@ -39,8 +43,41 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            'onContentPrepare' => 'onContentPrepare',
+            'onContentPrepare'      => 'onContentPrepare',
+            'onAjaxAjgithubrelease' => 'onAjaxAjgithubrelease',
         ];
+    }
+
+    public function onAjaxAjgithubrelease(AjaxEvent $event): void
+    {
+        $app = $this->getApplication();
+
+        if (!$app instanceof CMSApplication || !Session::checkToken('get')) {
+            return;
+        }
+
+        $user = $app->getIdentity();
+
+        if ($user === null || $user->guest) {
+            return;
+        }
+
+        $app->getLanguage()->load('plg_editors-xtd_ajgithubrelease', JPATH_PLUGINS . '/editors-xtd/ajgithubrelease');
+
+        $wa = $app->getDocument()->getWebAssetManager();
+        $wa->getRegistry()->addExtensionRegistryFile('plg_editors-xtd_ajgithubrelease');
+        $wa->useScript('plg_editors-xtd_ajgithubrelease.button');
+
+        $editorName   = $app->getInput()->getCmd('editor', 'jform_articletext');
+        $xtdPlugin    = PluginHelper::getPlugin('editors-xtd', 'ajgithubrelease');
+        $xtdParams    = new Registry(is_object($xtdPlugin) ? ($xtdPlugin->params ?? '') : '');
+        $defaultOwner = trim((string) $xtdParams->get('default_owner', ''));
+        $path = PluginHelper::getLayoutPath('editors-xtd', 'ajgithubrelease', 'modal');
+
+        ob_start();
+        include $path;
+        $event->addResult((string) ob_get_clean());
+
     }
 
     public function onContentPrepare(ContentPrepareEvent $event): void
