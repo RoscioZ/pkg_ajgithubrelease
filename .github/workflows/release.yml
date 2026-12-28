@@ -1,0 +1,74 @@
+name: Build & Publish Joomla Package Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Crea pacchetto ZIP multi-plugin e pubblica Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Costruisci ZIP pacchetto Joomla! 6 e calcola SHA256
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_NAME="pkg_ajgithubrelease_${TAG}.zip"
+
+          mkdir -p /tmp/pkg_root/packages
+
+          cp pkg_ajgithubrelease.xml /tmp/pkg_root/
+          [ -f LICENSE.txt ] && cp LICENSE.txt /tmp/pkg_root/
+
+          for SUB in plg_content_ajgithubrelease plg_editors-xtd_ajgithubrelease; do
+            (
+              cd "packages/${SUB}"
+              zip -rq "/tmp/pkg_root/packages/${SUB}.zip" .
+            )
+          done
+
+          cd /tmp/pkg_root
+          zip -rq "/tmp/${ZIP_NAME}" .
+          SHA256=$(sha256sum "/tmp/${ZIP_NAME}" | awk '{print $1}')
+
+          echo "zip_path=/tmp/${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "Pacchetto creato: ${ZIP_NAME} | SHA256: ${SHA256}"
+
+      - name: Allega ZIP e SHA256 alla Release GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZIP_PATH: ${{ steps.build.outputs.zip_path }}
+          SHA256: ${{ steps.build.outputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG="${GITHUB_REF_NAME}"
+          NOTE=$(printf '%s\n' \
+            "Pacchetto ufficiale **pkg_ajgithubrelease ${TAG}** per **Joomla! 6** (include \`plg_content_ajgithubrelease\` e \`plg_editors-xtd_ajgithubrelease\`)." \
+            "" \
+            "### Checksum per \`updates/pkg_ajgithubrelease.xml\`" \
+            "\`\`\`xml" \
+            "<sha256>${SHA256}</sha256>" \
+            "\`\`\`")
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_PATH" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$ZIP_PATH" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "pkg_ajgithubrelease ${TAG}" \
+              --notes "$NOTE"
+          fi
