@@ -242,7 +242,7 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         return $html;
     }
 
-    private function renderActionButtons(string $downloadUrl, string $fileName, string $releaseUrl): string
+       private function renderActionButtons(string $downloadUrl, string $fileName, string $releaseUrl): string
     {
         $btnDownload = htmlspecialchars(Text::sprintf('PLG_CONTENT_AJGITHUBRELEASE_BTN_DOWNLOAD', $fileName), ENT_QUOTES, 'UTF-8');
         $btnGithub   = htmlspecialchars(Text::_('PLG_CONTENT_AJGITHUBRELEASE_BTN_GITHUB'), ENT_QUOTES, 'UTF-8');
@@ -255,18 +255,6 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         return $html;
     }
 
-    /**
-     * @return array{
-     *     tag_name: string,
-     *     name: string,
-     *     html_url: string,
-     *     published_at: string,
-     *     body: string,
-     *     assets: array<int, array<string, mixed>>
-     * }|null
-     */
-    private function getLatestReleaseData(string $repo): ?array
-    {
     /**
      * @return array{
      *     tag_name: string,
