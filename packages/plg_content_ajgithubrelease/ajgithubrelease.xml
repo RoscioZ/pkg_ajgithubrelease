@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>PLG_CONTENT_AJGITHUBRELEASE</name>
+    <version>1.0.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>AlterJoomla!</author>
+    <authorEmail>alterjoomla@altervista.org</authorEmail>
+    <authorUrl>https://alterjoomla.altervista.org</authorUrl>
+    <copyright>(C) 2026 AlterJoomla!. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PLG_CONTENT_AJGITHUBRELEASE_XML_DESCRIPTION</description>
+    <namespace path="src">AlterJoomla\Plugin\Content\Ajgithubrelease</namespace>
+
+    <files>
+        <folder plugin="ajgithubrelease">services</folder>
+        <folder>src</folder>
+    </files>
+
+    <media destination="plg_content_ajgithubrelease" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_content_ajgithubrelease.ini</language>
+        <language tag="en-GB">en-GB/plg_content_ajgithubrelease.sys.ini</language>
+        <language tag="it-IT">it-IT/plg_content_ajgithubrelease.ini</language>
+        <language tag="it-IT">it-IT/plg_content_ajgithubrelease.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="default_style"
+                    type="list"
+                    label="PLG_CONTENT_AJGITHUBRELEASE_FIELD_STYLE_LABEL"
+                    description="PLG_CONTENT_AJGITHUBRELEASE_FIELD_STYLE_DESC"
+                    default="card"
+                >
+                    <option value="card">PLG_CONTENT_AJGITHUBRELEASE_STYLE_CARD</option>
+                    <option value="compact">PLG_CONTENT_AJGITHUBRELEASE_STYLE_COMPACT</option>
+                </field>
+
+                <field
+                    name="cache_ttl"
+                    type="number"
+                    label="PLG_CONTENT_AJGITHUBRELEASE_FIELD_CACHE_LABEL"
+                    description="PLG_CONTENT_AJGITHUBRELEASE_FIELD_CACHE_DESC"
+                    default="360"
+                    min="5"
+                    max="10080"
+                />
+
+                <field
+                    name="show_notes"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_CONTENT_AJGITHUBRELEASE_FIELD_NOTES_LABEL"
+                    description="PLG_CONTENT_AJGITHUBRELEASE_FIELD_NOTES_DESC"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="show_sha256"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_CONTENT_AJGITHUBRELEASE_FIELD_SHA256_LABEL"
+                    description="PLG_CONTENT_AJGITHUBRELEASE_FIELD_SHA256_DESC"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="github_token"
+                    type="password"
+                    label="PLG_CONTENT_AJGITHUBRELEASE_FIELD_TOKEN_LABEL"
+                    description="PLG_CONTENT_AJGITHUBRELEASE_FIELD_TOKEN_DESC"
+                    filter="raw"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
