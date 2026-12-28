@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="editors-xtd" method="upgrade">
+    <name>PLG_EDITORS-XTD_AJGITHUBRELEASE</name>
+    <version>1.0.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>AlterJoomla!</author>
+    <authorEmail>alterjoomla@altervista.org</authorEmail>
+    <authorUrl>https://alterjoomla.altervista.org</authorUrl>
+    <copyright>(C) 2026 AlterJoomla!. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PLG_EDITORS-XTD_AJGITHUBRELEASE_XML_DESCRIPTION</description>
+    <namespace path="src">AlterJoomla\Plugin\EditorsXtd\Ajgithubrelease</namespace>
+
+    <files>
+        <folder plugin="ajgithubrelease">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <media destination="plg_editors-xtd_ajgithubrelease" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>js</folder>
+    </media>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_editors-xtd_ajgithubrelease.ini</language>
+        <language tag="en-GB">en-GB/plg_editors-xtd_ajgithubrelease.sys.ini</language>
+        <language tag="it-IT">it-IT/plg_editors-xtd_ajgithubrelease.ini</language>
+        <language tag="it-IT">it-IT/plg_editors-xtd_ajgithubrelease.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="default_owner"
+                    type="text"
+                    label="PLG_EDITORS-XTD_AJGITHUBRELEASE_FIELD_OWNER_LABEL"
+                    description="PLG_EDITORS-XTD_AJGITHUBRELEASE_FIELD_OWNER_DESC"
+                    default=""
+                    hint="RoscioZ"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
