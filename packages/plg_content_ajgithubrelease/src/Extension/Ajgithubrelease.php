@@ -62,7 +62,10 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $app->getLanguage()->load('plg_editors-xtd_ajgithubrelease', JPATH_PLUGINS . '/editors-xtd/ajgithubrelease');
+                $xtdInstance = $app->bootPlugin('ajgithubrelease', 'editors-xtd');
+        if (method_exists($xtdInstance, 'loadLanguage')) {
+            $xtdInstance->loadLanguage();
+        }
 
         $wa = $app->getDocument()->getWebAssetManager();
         $wa->getRegistry()->addExtensionRegistryFile('plg_editors-xtd_ajgithubrelease');
