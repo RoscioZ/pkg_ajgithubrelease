@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_AJGITHUBRELEASE</name>
+    <packagename>ajgithubrelease</packagename>
+    <version>1.0.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>AlterJoomla!</author>
+    <authorEmail>alterjoomla@altervista.org</authorEmail>
+    <authorUrl>https://alterjoomla.altervista.org</authorUrl>
+    <copyright>(C) 2026 AlterJoomla!. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PKG_AJGITHUBRELEASE_XML_DESCRIPTION</description>
+    <blockChildUninstall>true</blockChildUninstall>
+
+    <files folder="packages">
+        <file type="plugin" id="ajgithubrelease" group="content">plg_content_ajgithubrelease.zip</file>
+        <file type="plugin" id="ajgithubrelease" group="editors-xtd">plg_editors-xtd_ajgithubrelease.zip</file>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_ajgithubrelease.sys.ini</language>
+        <language tag="it-IT">it-IT/pkg_ajgithubrelease.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="AlterJoomla! - GitHub Release Package">https://githubusercontent.com</server>
+    </updateservers>
+</extension>
