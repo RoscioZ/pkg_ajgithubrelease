@@ -23,6 +23,6 @@
     </languages>
 
     <updateservers>
-        <server type="extension" priority="1" name="AlterJoomla! - GitHub Release Package">https://githubusercontent.com</server>
+        <server type="extension" priority="1" name="AlterJoomla! - GitHub Release Package">https://raw.githubusercontent.com/RoscioZ/pkg_ajgithubrelease/main/updates/pkg_ajgithubrelease.xml</server>
     </updateservers>
 </extension>
