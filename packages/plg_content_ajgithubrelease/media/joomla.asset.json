@@ -1,0 +1,22 @@
+{
+  "$schema": "https://joomla.org",
+  "name": "plg_content_ajgithubrelease",
+  "version": "1.0.0",
+  "description": "Assets for AlterJoomla! GitHub Release Content Plugin",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_content_ajgithubrelease.site",
+      "type": "style",
+      "uri": "plg_content_ajgithubrelease/site.css"
+    },
+    {
+      "name": "plg_content_ajgithubrelease.site",
+      "type": "script",
+      "uri": "plg_content_ajgithubrelease/site.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}
