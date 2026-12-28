@@ -22,8 +22,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.inputs.tag || github.ref_name }}
 
       - name: Costruisci ZIP pacchetto Joomla! 6 e calcola SHA256
         id: build
