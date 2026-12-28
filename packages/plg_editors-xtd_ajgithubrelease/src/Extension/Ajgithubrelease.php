@@ -57,9 +57,9 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         $this->loadLanguage();
 
         $editorId = $event->getEditorId();
-        $link     = 'index.php?option=com_ajax&plugin=ajgithubrelease&group=editors-xtd&format=html&tmpl=component'
-            . '&editor=' . rawurlencode($editorId)
-            . '&' . Session::getFormToken() . '=1';
+             $link     = 'index.php?option=com_ajax&plugin=ajgithubrelease&group=content&format=html&tmpl=component'
+         . '&editor=' . rawurlencode($editorId)
+         . '&' . Session::getFormToken() . '=1';
 
         $button = new Button(
             $this->_name,
