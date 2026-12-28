@@ -1,0 +1,20 @@
+{
+  "$schema": "https://joomla.org",
+  "name": "plg_editors-xtd_ajgithubrelease",
+  "version": "1.0.0",
+  "description": "Assets for AlterJoomla! GitHub Release Editor-XTD Button",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_editors-xtd_ajgithubrelease.button",
+      "type": "script",
+      "uri": "plg_editors-xtd_ajgithubrelease/button.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}
