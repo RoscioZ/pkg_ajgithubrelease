@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag della release (es. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
 
 permissions:
   contents: write
@@ -16,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
 
       - name: Costruisci ZIP pacchetto Joomla! 6 e calcola SHA256
         id: build
@@ -23,12 +31,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
           ZIP_NAME="pkg_ajgithubrelease_${TAG}.zip"
 
           mkdir -p /tmp/pkg_root/packages
 
-                    cp pkg_ajgithubrelease.xml /tmp/pkg_root/
+          cp pkg_ajgithubrelease.xml /tmp/pkg_root/
           [ -f LICENSE.txt ] && cp LICENSE.txt /tmp/pkg_root/
           [ -d language ] && cp -r language /tmp/pkg_root/
 
@@ -56,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
           NOTE=$(printf '%s\n' \
             "Pacchetto ufficiale **pkg_ajgithubrelease ${TAG}** per **Joomla! 6** (include \`plg_content_ajgithubrelease\` e \`plg_editors-xtd_ajgithubrelease\`)." \
             "" \
@@ -67,6 +75,7 @@ jobs:
 
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ZIP_PATH" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$NOTE"
           else
             gh release create "$TAG" "$ZIP_PATH" \
               --repo "$GITHUB_REPOSITORY" \
