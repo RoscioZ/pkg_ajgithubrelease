@@ -53,7 +53,7 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
 
         $item = $event->getItem();
 
-        if (!is_object($item) || !isset($item->text) || !is_string($item->text)) {
+        if (!isset($item->text) || !is_string($item->text)) {
             return;
         }
 
@@ -208,8 +208,8 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         if ($sizeLabel !== '') {
             $metaItems[] = '<span>' . htmlspecialchars($sizeLabel, ENT_QUOTES, 'UTF-8') . '</span>';
         }
-        if ($downloads > 0) {
-            $metaItems[] = '<span>' . htmlspecialchars(Text::sprintf('PLG_CONTENT_AJGITHUBRELEASE_DOWNLOADS', number_format_i18n($downloads)), ENT_QUOTES, 'UTF-8') . '</span>';
+                if ($downloads > 0) {
+            $metaItems[] = '<span>' . htmlspecialchars(Text::sprintf('PLG_CONTENT_AJGITHUBRELEASE_DOWNLOADS', number_format($downloads, 0, ',', '.')), ENT_QUOTES, 'UTF-8') . '</span>';
         }
 
         if ($metaItems !== []) {
@@ -315,11 +315,11 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         try {
             $response = $this->http->get($apiUrl, $headers, 10);
 
-            if ($response->code !== 200) {
+                        if ($response->getStatusCode() !== 200) {
                 return null;
             }
 
-            $decoded = json_decode((string) $response->body, true);
+            $decoded = json_decode((string) $response->getBody(), true);
 
             if (!is_array($decoded) || empty($decoded['tag_name'])) {
                 return null;
