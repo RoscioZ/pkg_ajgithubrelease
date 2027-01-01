@@ -228,7 +228,7 @@ final class Ajgithubrelease extends CMSPlugin implements SubscriberInterface
         $html  = '<div class="' . $cardClass . '">';
         $html .= '<div class="ajghr-header">';
         $html .= '<div class="ajghr-title-group">';
-        $html .= '<h4 class="ajghr-repo">' . htmlspecialchars($releaseName, ENT_QUOTES, 'UTF-8') . '</h4>';
+        $html .= '<h3 class="ajghr-repo">' . htmlspecialchars($releaseName, ENT_QUOTES, 'UTF-8') . '</h3>';
         $html .= '<span class="ajghr-badge">' . htmlspecialchars($tagName, ENT_QUOTES, 'UTF-8') . '</span>';
         $html .= '</div>';
 
