@@ -8,31 +8,36 @@
 
 ## 🇮🇹 Italiano
 
-Pacchetto nativo per **Joomla! 6** che permette di inserire in qualsiasi articolo una scheda download elegante e sempre aggiornata all'ultima **Release di GitHub** tramite un semplice shortcode o direttamente dal pulsante nell'editor.
+Pacchetto nativo per **Joomla! 6** composto dal plugin di contenuto **`plg_content_ajgithubrelease`** e dal pulsante editor **`plg_editors-xtd_ajgithubrelease`** per incorporare schede di download dinamiche delle release GitHub tramite shortcode `{ajghrelease owner/repo}`.
 
-### Estensioni incluse nel pacchetto
-- **`plg_content_ajgithubrelease` (Plugin `content`):** Interpreta lo shortcode `{ajghrelease owner/repo}`, interroga l'API di GitHub sfruttando la cache nativa di Joomla! 6 e mostra versione, pulsante download diretto dell'asset `.zip`, conteggio download, dimensione file, checksum **SHA256** copiabile e note di rilascio espandibili.
-- **`plg_editors-xtd_ajgithubrelease` (Plugin `editors-xtd`):** Aggiunge il pulsante **Release GitHub** nella barra degli strumenti dell'editor di Joomla! con finestra modale nativa per inserire lo shortcode con un clic.
+### Caratteristiche principali
+- **Shortcode semplice e flessibile:** Inserisci `{ajghrelease owner/repo}` (oppure usa il pulsante dedicato nell'editor di Joomla! 6) per mostrare automaticamente ultima versione, data di rilascio, dimensione file, pulsante di download diretto, checksum **SHA256** con copia in 1 clic e note di rilascio espandibili.
+- **Cache intelligente e fallback sicuro:** Memorizza i dati delle API di GitHub tramite la cache nativa di Joomla! per garantire prestazioni massime e zero rallentamenti.
+- **Accessibilità e semantica cura:** Struttura HTML conforme alle linee guida **WCAG / Lighthouse** con gerarchia corretta delle intestazioni (`<h3>`) e layout responsive compatibile con Cassiopeia.
+- **Aggiornamenti nativi Joomla! 6:** Integrato con il server di aggiornamento su GitHub e verifica crittografica **SHA256**.
 
 ### Requisiti
 - **Joomla! CMS:** `6.0` o superiore
-- **PHP:** `8.1` – `8.5`
+- **PHP:** `8.1` – `8.5` (testato su PHP 8.4 e PHP 8.5)
 
 ---
 
 ## 🇬🇧 English
 
-Native **Joomla! 6** package allowing you to embed a clean, auto-updating **GitHub Release** download card inside any article via a simple shortcode or directly from the editor toolbar button.
+Native **Joomla! 6** package bundling the **`plg_content_ajgithubrelease`** content plugin and **`plg_editors-xtd_ajgithubrelease`** editor button to embed dynamic GitHub release download cards via the `{ajghrelease owner/repo}` shortcode.
 
-### Included Extensions
-- **`plg_content_ajgithubrelease` (`content` Plugin):** Parses `{ajghrelease owner/repo}`, queries the GitHub API using Joomla! 6 native caching, and renders the latest version badge, direct `.zip` asset download button, download counter, file size, copyable **SHA256** checksum, and collapsible release notes.
-- **`plg_editors-xtd_ajgithubrelease` (`editors-xtd` Plugin):** Adds a **GitHub Release** button to the Joomla! editor toolbar with a native modal dialog for one-click shortcode insertion.
+### Key Features
+- **Simple & flexible shortcode:** Use `{ajghrelease owner/repo}` (or the dedicated Joomla! 6 editor button) to automatically display the latest version, release date, file size, direct download button, one-click copyable **SHA256** checksum, and expandable release notes.
+- **Smart caching & safe fallback:** Caches GitHub API responses using Joomla!'s native cache controller for maximum speed and zero page slowdowns.
+- **Accessible semantic markup:** **WCAG / Lighthouse** compliant HTML with proper heading hierarchy (`<h3>`) and responsive styling tailored for Cassiopeia.
+- **Native Joomla! 6 updates:** Powered by GitHub update servers with **SHA256** checksum verification.
 
 ### Requirements
 - **Joomla! CMS:** `6.0` or higher
-- **PHP:** `8.1` – `8.5`
+- **PHP:** `8.1` – `8.5` (tested on PHP 8.4 and PHP 8.5)
 
----
+### License
+Released under **GNU General Public License v2.0 or later** (`GPL-2.0`).
 
 ## Licenza / License
 Rilasciato sotto licenza **GNU General Public License v2.0 o successiva** (`GPL-2.0`).
