@@ -11,7 +11,7 @@
         <downloads>
             <downloadurl type="full" format="zip">https://github.com/RoscioZ/pkg_ajgithubrelease/releases/download/v1.0.1/pkg_ajgithubrelease_v1.0.1.zip</downloadurl>
         </downloads>
-        <sha256>sha256:70fa34b8ba8d67fb21f3e77991ab5ad6547a31de7f23355ab681ccc8a82fe940</sha256>
+        <sha256>70fa34b8ba8d67fb21f3e77991ab5ad6547a31de7f23355ab681ccc8a82fe940</sha256>
         <tags>
             <tag>stable</tag>
         </tags>
