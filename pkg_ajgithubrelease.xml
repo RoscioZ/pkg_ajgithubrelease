@@ -2,7 +2,7 @@
 <extension type="package" method="upgrade">
     <name>PKG_AJGITHUBRELEASE</name>
     <packagename>ajgithubrelease</packagename>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <creationDate>2026-12</creationDate>
     <author>AlterJoomla!</author>
     <authorEmail>alterjoomla@altervista.org</authorEmail>
